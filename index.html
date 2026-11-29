@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JHK Games | 김지훈</title>
   <style>
-    /* CSS Reset & Variables */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg-color: #ffffff;
@@ -28,51 +23,91 @@
       color: var(--text-main);
       line-height: 1.6;
       padding: 2rem 1rem;
+      min-height: 100vh;
     }
 
-    /* Layout */
-    .container {
-      max-width: 1200px;
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 3rem; }
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #000; }
+    header p { color: var(--text-muted); font-size: 1.1rem; }
+
+    /* 창(화면) 전환 */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ===== 창 1: 2D / 3D 선택 ===== */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
       margin: 0 auto;
     }
 
-    header {
+    .choice-btn {
+      background-color: var(--card-bg);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 3rem 1.5rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
       text-align: center;
-      margin-bottom: 3rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: #000000;
+    .choice-btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+      border-color: var(--card-hover-border);
     }
 
-    header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
+    .choice-btn .choice-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .choice-btn .choice-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .choice-btn .choice-desc { font-size: 0.95rem; color: var(--text-muted); }
+    .choice-btn .choice-count {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
     }
 
-    /* Category Section */
-    .category-section {
-      margin-bottom: 3rem;
+    /* ===== 창 2: 게임 목록 ===== */
+    .list-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
     }
+
+    .back-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+    .back-btn:hover { background: var(--accent-hover); }
 
     .category-title {
       font-size: 1.5rem;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.3rem;
       border-bottom: 2px solid var(--accent);
-      display: inline-block;
     }
 
-    /* Grid Layout */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1.5rem;
     }
 
-    /* Game Card Style */
     .card {
       background-color: var(--card-bg);
       border-radius: 12px;
@@ -92,41 +127,22 @@
       border-color: var(--card-hover-border);
     }
 
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
+    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+    .card-link-btn { align-self: flex-start; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+    .card:hover .card-link-btn { color: #a5b4fc; }
 
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
+    /* 이디오파니 전용 스타일 */
+    .card.idiophany { background: #2a0a0a; border: 1px solid red; }
+    .card.idiophany .card-title,
+    .card.idiophany .card-desc { color: red; }
 
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .card-link-btn {
-      align-self: flex-start;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .card:hover .card-link-btn {
-      color: #a5b4fc;
-    }
-
-    /* Footer */
     footer {
       text-align: center;
       margin-top: 4rem;
       padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
       color: var(--text-muted);
       font-size: 0.9rem;
     }
@@ -140,158 +156,109 @@
       <p>김지훈과 함께하는 게임</p>
     </header>
 
-    <!-- dn -->
-    <section class="category-section">
-      <h2 class="category-title">게임</h2>
-      <div class="card-grid">
-        
-        <a href="게임 html/egg.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🥚</div>
-          <div class="card-title">계란 던지기</div>
-          <div class="card-desc">지훈이에게 계란을 던져보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/eggcut.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">👌</div>
-          <div class="card-title">알까기</div>
-          <div class="card-desc">지훈이로 알까기를 해보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/love.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">💕</div>
-          <div class="card-title">지연시</div>
-          <div class="card-desc">지훈 연애 시뮬레이터입니다</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/지훈 디펜스.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">👾</div>
-          <div class="card-title">지훈 디펜스</div>
-          <div class="card-desc">지훈이를 이용해 방어하세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
+    <!-- 창 1: 2D / 3D 선택 -->
+    <main id="view-home" class="view active">
+      <div class="choice-grid">
+        <button class="choice-btn" data-dim="2d">
+          <div class="choice-icon">🕹️</div>
+          <div class="choice-title">2D 게임</div>
+          <div class="choice-desc">가볍게 즐기는 평면 게임</div>
+          <span class="choice-count" id="count-2d"></span>
+        </button>
+        <button class="choice-btn" data-dim="3d">
+          <div class="choice-icon">🧊</div>
+          <div class="choice-title">3D 게임</div>
+          <div class="choice-desc">입체 공간에서 즐기는 게임</div>
+          <span class="choice-count" id="count-3d"></span>
+        </button>
       </div>
-    </section>
-        <!-- dn -->
-    <section class="category-section">
-      <div class="card-grid">
+    </main>
 
-        <a href="게임 html/지훈 잡기.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🔨</div>
-          <div class="card-title">지훈 잡기</div>
-          <div class="card-desc">지훈이를 잡아보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/지훈펫.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🐾</div>
-          <div class="card-title">지훈펫</div>
-          <div class="card-desc">지훈이를 키워보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/테트리스.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🧩</div>
-          <div class="card-title">테트리스</div>
-          <div class="card-desc">테트리스 게임</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/플래피 지훈.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🐦</div>
-          <div class="card-title">플래피 지훈</div>
-          <div class="card-desc">지훈이와 함께 플래피버드를 해보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
+    <!-- 창 2: 게임 목록 -->
+    <main id="view-list" class="view">
+      <div class="list-top">
+        <button class="back-btn" id="back-btn">&larr; 돌아가기</button>
+        <h2 class="category-title" id="list-title"></h2>
       </div>
-    </section>
-
-       <!-- dn -->
-    <section class="category-section">
-      <div class="card-grid">
-
-        <a href="게임 html/photo-shooter.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🔫</div>
-          <div class="card-title">지훈 FPS</div>
-          <div class="card-desc">지훈이를 쏘세요!!!!!</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/face_bowling.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🎳</div>
-          <div class="card-title">얼굴 볼링</div>
-          <div class="card-desc">지훈이로 볼링을 해보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/3D 드라이빙 게임.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🚗</div>
-          <div class="card-title">3D 드라이빙 게임</div>
-          <div class="card-desc">지훈와 운전을 해보세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/광질 게임.html" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">🔦</div>
-          <div class="card-title">광질 게임</div>
-          <div class="card-desc">지훈를 캐세요</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        </div>
-    </section>
-
-
- <!-- dn -->
-    <section class="category-section">
-      <div class="card-grid">
-
-        <style>
-          .card.idiophany {
-            background: #2a0a0a;
-            border: 1px solid red;
-         }
-        </style>
-
-        <a href="게임 html/IDIOPHANY.html" target="_blank" rel="noopener noreferrer" class="card idiophany">
-          <div class="card-icon">👹</div>
-          <div class="card-title"><span style="color: red;">이디오파니</span></div>
-          <div class="card-desc"><span style="color: red;">10일을 버텨라</span></div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/-" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">-</div>
-          <div class="card-title">-</div>
-          <div class="card-desc">-</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/-" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">-</div>
-          <div class="card-title">-</div>
-          <div class="card-desc">-</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        <a href="게임 html/-" target="_blank" rel="noopener noreferrer" class="card">
-          <div class="card-icon">-</div>
-          <div class="card-title">-</div>
-          <div class="card-desc">-</div>
-          <span class="card-link-btn">바로가기 &rarr;</span>
-        </a>
-
-        </div>
-    </section>
+      <div class="card-grid" id="card-grid"></div>
+    </main>
 
     <footer>
       <p>&copy; 제미나이 디자인</p>
     </footer>
   </div>
+
+  <script>
+    // 게임 목록: dim 값이 '2d' 또는 '3d'
+    const games = [
+      { dim: '2d', icon: '🥚', title: '계란 던지기',  desc: '지훈이에게 계란을 던져보세요',        href: '게임 html/egg.html' },
+      { dim: '2d', icon: '👌', title: '알까기',       desc: '지훈이로 알까기를 해보세요',          href: '게임 html/eggcut.html' },
+      { dim: '2d', icon: '💕', title: '지연시',       desc: '지훈 연애 시뮬레이터입니다',          href: '게임 html/love.html' },
+      { dim: '2d', icon: '👾', title: '지훈 디펜스',  desc: '지훈이를 이용해 방어하세요',          href: '게임 html/지훈 디펜스.html' },
+      { dim: '2d', icon: '🔨', title: '지훈 잡기',    desc: '지훈이를 잡아보세요',                href: '게임 html/지훈 잡기.html' },
+      { dim: '2d', icon: '🐾', title: '지훈펫',       desc: '지훈이를 키워보세요',                href: '게임 html/지훈펫.html' },
+      { dim: '2d', icon: '🧩', title: '테트리스',     desc: '테트리스 게임',                      href: '게임 html/테트리스.html' },
+      { dim: '2d', icon: '🐦', title: '플래피 지훈',  desc: '지훈이와 함께 플래피버드를 해보세요',  href: '게임 html/플래피 지훈.html' },
+      { dim: '2d', icon: '🔫', title: '지훈 FPS',     desc: '지훈이를 쏘세요!!!!!',               href: '게임 html/photo-shooter.html' },
+      { dim: '2d', icon: '🎳', title: '얼굴 볼링',    desc: '지훈이로 볼링을 해보세요',            href: '게임 html/face_bowling.html' },
+      { dim: '2d', icon: '🔦', title: '광질 게임',    desc: '지훈를 캐세요',                      href: '게임 html/광질 게임.html' },
+
+      { dim: '3d', icon: '🚗', title: '3D 드라이빙 게임', desc: '지훈와 운전을 해보세요',          href: '게임 html/3D 드라이빙 게임.html' },
+      { dim: '3d', icon: '👹', title: '이디오파니',   desc: '10일을 버텨라',                      href: '게임 html/IDIOPHANY.html', extra: 'idiophany' }
+    ];
+
+    const labels = { '2d': '2D 게임', '3d': '3D 게임' };
+
+    const viewHome = document.getElementById('view-home');
+    const viewList = document.getElementById('view-list');
+    const grid = document.getElementById('card-grid');
+    const title = document.getElementById('list-title');
+
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    }
+
+    function showHome() {
+      viewList.classList.remove('active');
+      viewHome.classList.add('active');
+      document.title = 'JHK Games | 김지훈';
+    }
+
+    function showList(dim) {
+      const items = games.filter(g => g.dim === dim);
+      title.textContent = labels[dim];
+      grid.innerHTML = items.map(g => `
+        <a href="${esc(g.href)}" target="_blank" rel="noopener noreferrer" class="card ${g.extra || ''}">
+          <div class="card-icon">${g.icon}</div>
+          <div class="card-title">${esc(g.title)}</div>
+          <div class="card-desc">${esc(g.desc)}</div>
+          <span class="card-link-btn">바로가기 &rarr;</span>
+        </a>`).join('');
+      viewHome.classList.remove('active');
+      viewList.classList.add('active');
+      document.title = labels[dim] + ' | JHK Games';
+    }
+
+    // 주소의 #2d / #3d 에 따라 창 전환 (브라우저 뒤로가기도 동작)
+    function route() {
+      const h = location.hash.replace('#', '');
+      if (h === '2d' || h === '3d') showList(h);
+      else showHome();
+    }
+
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => { location.hash = btn.dataset.dim; });
+    });
+    document.getElementById('back-btn').addEventListener('click', () => { location.hash = ''; });
+    window.addEventListener('hashchange', route);
+
+    ['2d', '3d'].forEach(d => {
+      document.getElementById('count-' + d).textContent =
+        games.filter(g => g.dim === d).length + '개의 게임';
+    });
+
+    route();
+  </script>
 
 </body>
 </html>
